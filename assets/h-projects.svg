@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="46" viewBox="0 0 1000 46" fill="none" role="img">
+<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
+<style>text{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif}.m{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace}@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}@keyframes fi{from{opacity:0}to{opacity:1}}@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes dr{0%,100%{transform:translate(0,0)}50%{transform:translate(34px,22px)}}@keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}@keyframes pu{0%{transform:scale(1);opacity:.8}100%{transform:scale(3.2);opacity:0}}@keyframes fw{to{stroke-dashoffset:-20}}@keyframes bl{0%,49%{opacity:1}50%,100%{opacity:0}}@keyframes wv{from{transform:translateX(0)}to{transform:translateX(-500px)}}.fu{animation:fu .9s cubic-bezier(.2,.7,.2,1) both}.fi{animation:fi 1s ease both}.pu{transform-box:fill-box;transform-origin:center;animation:pu 2s ease-out infinite}.fw{stroke-dasharray:4 6;animation:fw 1s linear infinite}</style>
+<rect x=".5" y=".5" width="999" height="45" rx="12" fill="#0B0F19" stroke="#1E293B"/>
+<rect x="16" y="12" width="4" height="22" rx="2" fill="url(#a)"/>
+<text class="m" x="34" y="28.5" font-size="13" fill="#22D3EE">04</text>
+<text class="m" x="58" y="28.5" font-size="13" fill="#64748B">/</text>
+<text x="74" y="29.5" font-size="15.5" font-weight="700" letter-spacing="3" fill="#F8FAFC">PROJECTS</text>
+<text class="m" x="982" y="28.5" font-size="12" text-anchor="end" fill="#64748B">// selected work</text>
+</svg>
