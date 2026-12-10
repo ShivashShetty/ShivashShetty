@@ -69,26 +69,47 @@ def streaks(days):
 
 def fetch_stats():
     s = dict(repos="—", commits="—", prs="—", issues="—", stars="—", followers="—", langs=[])
+    own = []
     try:
         u = api(f"/users/{USER}")
         s["followers"], s["repos"] = u["followers"], u["public_repos"]
+    except Exception as e:
+        print("user fetch failed:", e)
+    try:
         repos, page = [], 1
         while True:
-            chunk = api(f"/users/{USER}/repos?per_page=100&type=owner&page={page}")
+            chunk = api(f"/users/{USER}/repos?per_page=100&page={page}")
             repos += chunk
             if len(chunk) < 100: break
             page += 1
         own = [r for r in repos if not r["fork"]]
-        s["stars"] = sum(r["stargazers_count"] for r in own)
+    except Exception as e:
+        print("repo list failed, trying search:", e)
+        try:
+            res = api(f"/search/repositories?q=user:{USER}+fork:false&per_page=100")
+            own = res["items"]
+            if s["repos"] == "—": s["repos"] = res["total_count"]
+        except Exception as e2:
+            print("repo search failed:", e2)
+    if own:
+        s["stars"] = sum(r.get("stargazers_count", 0) for r in own)
         tot = {}
         for r in own:
             try:
-                for lang, b in api(f"/repos/{USER}/{r['name']}/languages").items():
-                    tot[lang] = tot.get(lang, 0) + b
-            except Exception: pass
+                langs = api(f"/repos/{USER}/{r['name']}/languages")
+            except Exception as e:
+                print("languages failed for", r.get("name"), e)
+                langs = {r["language"]: 1} if r.get("language") else {}
+            for lang, b in langs.items():
+                tot[lang] = tot.get(lang, 0) + b
         s["langs"] = sorted(tot.items(), key=lambda x: -x[1])[:5]
-    except Exception as e:
-        print("profile/repo fetch failed:", e)
+    if s["followers"] == "—":
+        try:
+            page = get(f"https://github.com/{USER}", accept="text/html")
+            m = re.search(r'<span class="text-bold color-fg-default">([\d,.k]+)</span>\s*followers', page)
+            if m: s["followers"] = m.group(1)
+        except Exception as e:
+            print("followers scrape failed:", e)
     for key, path in (("commits", f"/search/commits?q=author:{USER}&per_page=1"),
                       ("prs", f"/search/issues?q=author:{USER}+type:pr&per_page=1"),
                       ("issues", f"/search/issues?q=author:{USER}+type:issue&per_page=1")):
@@ -145,9 +166,10 @@ def render_activity(days):
     top = 128
     H = top + 7 * (cell + gap) + 50
     total = sum(d["n"] for d in days)
-    cur, best = streaks(days) if days else (0, 0)
+    active = sum(1 for d in days if d["n"] > 0)
+    peak = max((d["n"] for d in days), default=0)
     colors = ["#141B2B", "#164E63", "#0E7490", "#22D3EE", "#A5F3FC"]
-    stats = [("CONTRIBUTIONS · LAST YEAR", fmt(total)), ("CURRENT STREAK", f"{cur} day{'' if cur == 1 else 's'}"), ("LONGEST STREAK", f"{best} day{'' if best == 1 else 's'}")]
+    stats = [("CONTRIBUTIONS · LAST YEAR", fmt(total)), ("ACTIVE DAYS", fmt(active)), ("BEST DAY · CONTRIBUTIONS", fmt(peak))]
     sw = (W - 48) / 3
     st = "".join(f'<g class="fu" style="animation-delay:{i*0.1:.1f}s"><text x="{24+i*sw:.0f}" y="62" font-size="30" font-weight="800" fill="url(#n)">{esc(v)}</text>'
                  f'<text class="m" x="{24+i*sw:.0f}" y="82" font-size="10.5" letter-spacing="1.6" fill="{MUTED}">{l}</text></g>' for i, (l, v) in enumerate(stats))
