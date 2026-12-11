@@ -1,5 +1,3 @@
-<!-- Repo name must equal your username: ShivashShetty/ShivashShetty -->
-
 <p align="center">
   <img src="./assets/hero.svg?v=2" width="100%" alt="Shivash R Shetty | Data & Analytics, Product, Business Analysis"/>
 </p>
@@ -36,11 +34,12 @@
   <img src="./assets/timeline.svg?v=2" width="100%" alt="Timeline from 2022 to now"/>
 </p>
 
-<p align="center">
+<!-- <p align="center">
   <img src="./assets/h-stats.svg?v=2" width="100%" alt="GitHub activity"/>
   <img src="./assets/stats.svg" width="100%" alt="GitHub stats and top languages"/>
   <img src="./assets/activity.svg" width="100%" alt="Contribution activity and streaks"/>
-</p>
+</p> -->
+
 
 <p align="center">
   <picture>
